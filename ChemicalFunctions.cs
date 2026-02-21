@@ -11,7 +11,7 @@ public class ChemicalFunctions
     [Function("GetAllChemicals")]
     public async Task<HttpResponseData> Get(
         [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "chemicals")] HttpRequestData req,
-        [CosmosDBInput("DatabaseName", "ContainerName", Connection = "CosmosDbConnection", SqlQuery = "SELECT * FROM c")]
+        [CosmosDBInput("Waste-db", "chemicals", Connection = "CosmosDbConnection", SqlQuery = "SELECT * FROM c")]
         IEnumerable<Chemical> Chemicals)
     {
         var response = req.CreateResponse(HttpStatusCode.OK);
@@ -21,7 +21,7 @@ public class ChemicalFunctions
 
     // CREATE: api/items
     [Function("CreateChemical")]
-    [CosmosDBOutput("DatabaseName", "ContainerName", Connection = "CosmosDbConnection")]
+    [CosmosDBOutput("Waste-db", "chemicals", Connection = "CosmosDbConnection")]
     public async Task<Chemical> Create(
         [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "chemicals")] HttpRequestData req)
     {
