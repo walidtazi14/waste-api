@@ -18,7 +18,17 @@ public class ChemicalFunctions
         await response.WriteAsJsonAsync(Chemicals);
         return response;
     }
-
+    // GET ALL: api/items
+    [Function("GetAllDrums")]
+    public async Task<HttpResponseData> GetDrums(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "drums")] HttpRequestData req,
+        [CosmosDBInput("Waste-db", "drum", Connection = "CosmosDbConnection", SqlQuery = "SELECT * FROM c")]
+        IEnumerable<Chemical> Chemicals)
+    {
+        var response = req.CreateResponse(HttpStatusCode.OK);
+        await response.WriteAsJsonAsync(Chemicals);
+        return response;
+    }
     // CREATE: api/items
     [Function("CreateChemical")]
     [CosmosDBOutput("Waste-db", "chemicals", Connection = "CosmosDbConnection")]
